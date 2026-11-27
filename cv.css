@@ -1,0 +1,235 @@
+:root {
+  --bg: #090d17;
+  --card: #101827;
+  --text: #edf4ff;
+  --muted: #9bacc5;
+  --accent: #65e6df;
+  --accent-soft: rgba(101, 230, 223, 0.08);
+  --border: rgba(167, 190, 222, 0.18);
+  --line: rgba(167, 190, 222, 0.15);
+  --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  padding: 0 16px 32px;
+}
+
+.cv-page-shell {
+  margin-top: 0;
+}
+
+.cv-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-back {
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.cv-back span {
+  margin-left: 8px;
+  color: var(--accent);
+}
+
+.container {
+  max-width: 900px;
+  margin: 28px auto 0;
+  background: linear-gradient(145deg, #131f31, #0f1726);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.4px;
+}
+
+.role {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.contact {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.contact a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #071318;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+section {
+  margin-top: 26px;
+}
+
+h2 {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+p {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.job {
+  margin-bottom: 18px;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-title {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.job-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.skill-box {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  border: 1px solid rgba(101, 230, 223, 0.2);
+}
+
+.skill-box strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .topbar,
+  .ambient {
+    display: none;
+  }
+
+  .container {
+    border: none;
+    box-shadow: none;
+    padding: 12px;
+  }
+
+  .btn {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-topbar-actions {
+    display: none;
+  }
+
+  .contact {
+    text-align: left;
+  }
+
+  .container {
+    padding: 22px;
+  }
+}
