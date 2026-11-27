@@ -7,13 +7,16 @@
   <meta name="theme-color" content="#090d17" />
   <meta name="description"
     content="Pham Hieu Vy — Test Automation Engineer building reliable test systems, internal tools, and smarter QA workflows." />
-  <title>Pham Hieu Vy — QA Engineer / Builder</title>
+  <title>Portfolio - Pham Hieu Vy — SDET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
 
 <body>
@@ -188,6 +191,89 @@
         </div>
       </section>
 
+      <section class="certifications-section section-wrap" id="certifications">
+        <div class="section-label reveal">
+          <span>03 / PROFESSIONAL DEVELOPMENT</span>
+          <span class="label-rule"></span>
+          <span>CERTIFICATIONS & CONTINUOUS LEARNING</span>
+        </div>
+
+        <div class="projects-heading reveal">
+          <h2>Learning that supports <span class="gradient-text">real delivery.</span></h2>
+          <p>
+            I continuously invest in practical skills across AI, quality engineering,
+            software development, data, and enterprise systems to stay effective in
+            modern engineering environments.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+
+          <article class="cert-card cert-featured">
+            <div class="cert-badge">AI</div>
+            <h3>GH-300</h3>
+            <p>GitHub Copilot & AI Engineering</p>
+            <div class="cert-meta">
+              AI-Assisted Software Development
+            </div>
+          </article>
+
+          <article class="cert-card cert-featured">
+            <div class="cert-badge">BANKING</div>
+            <h3>CCAR-F</h3>
+            <p>Financial Services Domain</p>
+            <div class="cert-meta">
+              Banking & Enterprise Systems
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">PERFORMANCE</div>
+            <h3>Apache JMeter</h3>
+            <p>Performance & Load Testing</p>
+            <div class="cert-meta">
+              Test Strategy • Load Analysis • Bottleneck Detection
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">AUTOMATION</div>
+            <h3>TestNG</h3>
+            <p>Advanced Test Automation Framework</p>
+            <div class="cert-meta">
+              Suite Design • Parallel Execution • Reporting
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">CLOUD TESTING</div>
+            <h3>LambdaTest</h3>
+            <p>Cross-Browser & Cloud Testing</p>
+            <div class="cert-meta">
+              Browser Compatibility • Scalable Execution
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">QA AUTOMATION</div>
+            <h3>Katalon Certifications</h3>
+            <p>Expert • Professional • Practitioner</p>
+            <div class="cert-meta">
+              Earned 2024 • Archived Credentials
+            </div>
+          </article>
+
+        </div>
+
+        <div class="cert-footer reveal">
+          <a class="button button-quiet"
+            href="https://www.linkedin.com/in/vy-pham-hieu-6b7250272/details/certifications/" target="_blank"
+            rel="noopener noreferrer">
+            View all certifications <span>↗</span>
+          </a>
+        </div>
+      </section>
+
       <section class="projects-section section-wrap" id="projects">
         <div class="section-label reveal"><span>03 / SELECTED WORK</span><span class="label-rule"></span><span>BUILT,
             TESTED, IMPROVED</span></div>
@@ -284,7 +370,8 @@
             <div class="stack-row"><span class="stack-number mono">01</span>
               <div>
                 <h3>Test Automation & QA</h3>
-                <p>Playwright · Selenium · Katalon Studio · Robot Framework · Postman · Manual / Regression Testing</p>
+                <p>Playwright · Selenium · Katalon Studio · Robot Framework · Postman · Manual / Regression Testing
+                </p>
               </div><span class="stack-symbol">⌘</span>
             </div>
             <div class="stack-row"><span class="stack-number mono">02</span>
@@ -355,6 +442,9 @@
   </div>
 
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
     // Reveal elements with a subtle blur + slide transition as they enter the viewport.
     const revealItems = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {

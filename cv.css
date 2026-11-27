@@ -56,7 +56,7 @@ body {
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
 }
 
-header {
+.container>header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -231,5 +231,111 @@ li {
 
   .container {
     padding: 22px;
+  }
+
+
+  /* ==========================================
+   CV HEADER — ALIGNMENT & RESPONSIVE
+========================================== */
+
+  /* Desktop */
+  .cv-page-shell {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+
+  .cv-page-shell>.topbar {
+    height: 82px;
+    padding-bottom: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .cv-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cv-back {
+    cursor: pointer;
+  }
+
+  /* Mobile */
+  @media (max-width: 620px) {
+    .cv-page-shell {
+      padding-top: 12px;
+    }
+
+    .cv-page-shell>.topbar {
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-page-shell>.topbar>.cv-topbar-actions {
+      display: flex;
+      order: 1;
+      flex: 0 0 auto;
+      margin: 0;
+      gap: 0;
+    }
+
+    .cv-page-shell>.topbar>.cv-topbar-actions>a {
+      display: none;
+    }
+
+    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 10px;
+      margin: 0;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back span {
+      margin-left: 5px;
+    }
+
+    .cv-page-shell>.topbar>.brand {
+      order: 2;
+      flex: 0 0 auto;
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+
+    .cv-page-shell>.topbar>.menu-toggle {
+      order: 3;
+      flex: 0 0 auto;
+      margin: 0;
+      display: flex;
+    }
+
+    .cv-page-shell>.topbar>.main-nav {
+      top: 68px;
+      left: 0;
+      right: 0;
+      width: 100%;
+    }
+  }
+
+  /* Extra small phones */
+  @media (max-width: 380px) {
+    .cv-page-shell>.topbar {
+      gap: 5px;
+    }
+
+    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back {
+      padding: 7px 8px;
+      font-size: 10px;
+    }
+
+    .cv-page-shell>.topbar>.brand {
+      font-size: 9px;
+      gap: 5px;
+    }
   }
 }

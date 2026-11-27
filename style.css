@@ -2430,4 +2430,67 @@ body {
     .orbit-b {
         max-width: 100%;
     }
+
+    /* =========================
+   CERTIFICATIONS
+========================= */
+
+    .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .cert-card {
+        background: rgba(255, 255, 255, .03);
+        border: 1px solid rgba(255, 255, 255, .08);
+        backdrop-filter: blur(16px);
+        border-radius: 22px;
+        padding: 1.5rem;
+        transition: all .25s ease;
+    }
+
+    .cert-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(121, 180, 255, .4);
+    }
+
+    .cert-badge {
+        display: inline-block;
+        padding: .35rem .75rem;
+        border-radius: 999px;
+        font-size: .75rem;
+        letter-spacing: .08em;
+        font-weight: 700;
+        background: rgba(87, 166, 255, .12);
+        color: #86b8ff;
+        margin-bottom: 1rem;
+    }
+
+    .cert-card h3 {
+        margin-bottom: .5rem;
+    }
+
+    .cert-meta {
+        margin-top: 1rem;
+        font-size: .85rem;
+        opacity: .75;
+        font-family: "DM Mono", monospace;
+    }
+
+    .cert-expired {
+        border-color: rgba(255, 130, 130, 0.25);
+    }
+
+    .cert-expired .cert-badge {
+        background: rgba(255, 80, 80, .12);
+        color: #ff9e9e;
+    }
+
+    .cert-footer {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: center;
+    }
 }
