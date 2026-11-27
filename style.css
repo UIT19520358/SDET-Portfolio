@@ -1508,7 +1508,725 @@ button {
     }
 }
 
-@media(max-width:620px) {
+
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+
+    .reveal {
+        opacity: 1;
+        filter: none;
+        transform: none
+    }
+}
+
+/* Readability overrides */
+body {
+    font-size: 17px;
+}
+
+.brand {
+    font-size: 16px;
+    align-items: center;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    padding-top: 1px;
+}
+
+.main-nav a,
+.nav-cta,
+.menu-toggle {
+    font-size: 15px;
+}
+
+.eyebrow,
+.hero-kicker,
+.section-label,
+.hero-meta,
+.project-note,
+.contact-links,
+.footer-copy,
+.footer-note {
+    font-size: 13px;
+}
+
+.button {
+    font-size: 15px;
+}
+
+.hero-intro,
+.intro-copy p,
+.toolbox-intro p,
+.experience-heading>p,
+.projects-heading>p,
+.experience-summary p,
+.impact-list p,
+.past-role p,
+.project-content>p,
+.stack-row p,
+.contact-copy,
+.education-card p {
+    font-size: 16px;
+}
+
+.company-kicker,
+.project-type,
+.milestone-index,
+.past-date,
+.stack-number {
+    font-size: 11px;
+}
+
+.job-role,
+.milestone-card h4,
+.past-role h4,
+.stack-row h3,
+.education-card h3 {
+    font-size: 16px;
+}
+
+/* Footer layout refinement */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.footer-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.footer-note {
+    order: initial;
+    width: auto;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text);
+}
+
+.footer-role {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: var(--soft);
+}
+
+.footer-copy {
+    white-space: nowrap;
+}
+
+/* ==========================
+   CERTIFICATIONS
+========================== */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(10, 16, 32, .65);
+    backdrop-filter: blur(16px);
+    transition: all .25s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(87, 166, 255, .35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.cert-featured {
+    border-color: rgba(87, 166, 255, .25);
+    background: linear-gradient(180deg, rgba(87, 166, 255, .08), rgba(10, 16, 32, .7));
+}
+
+.cert-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: rgba(87, 166, 255, .12);
+    color: #8bc2ff;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.cert-card h3 {
+    margin-bottom: 10px;
+}
+
+.cert-card p {
+    opacity: .85;
+    line-height: 1.7;
+}
+
+.cert-meta {
+    margin-top: auto;
+    padding-top: 16px;
+    opacity: .65;
+    font-size: .85rem;
+    font-family: "DM Mono", monospace;
+}
+
+@media (max-width: 768px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 900px) {
+
+    .cert-featured:first-child {
+        grid-column: span 2;
+    }
+
+}
+
+.back-to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 90px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(16, 24, 39, .9);
+    border: 1px solid rgba(101, 230, 223, .2);
+    color: var(--cyan);
+    font-size: 24px;
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all .25s ease;
+    z-index: 9999;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-top:focus {
+    outline: none;
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid rgba(101, 230, 223, .4);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    border-color: rgba(101, 230, 223, .5);
+
+    box-shadow:
+        0 0 20px rgba(101, 230, 223, .15);
+}
+
+
+/* Mobile */
+
+@media (max-width: 620px) {
+    .footer {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 18px;
+    }
+
+    .footer-middle {
+        order: 3;
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+        gap: 5px;
+    }
+
+    .footer-note {
+        width: auto;
+        font-size: 9px;
+    }
+
+    .footer-role {
+        font-size: 8px;
+    }
+
+    /* ==========================================
+   RESPONSIVE FIX — MOBILE & TABLET
+   Preserve existing desktop design
+========================================== */
+
+    /* Prevent horizontal page overflow */
+    html {
+        width: 100%;
+        overflow-x: clip;
+    }
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .site-shell,
+    main,
+    section,
+    article {
+        min-width: 0;
+    }
+
+    img,
+    video {
+        max-width: 100%;
+    }
+
+    /* Allow flex/grid children to shrink */
+    .intro-grid>*,
+    .experience-body>*,
+    .toolbox-grid>*,
+    .project-card,
+    .stack-row>*,
+    .footer>*,
+    .footer-middle {
+        min-width: 0;
+    }
+
+    /* Long content should wrap naturally */
+    p,
+    h1,
+    h2,
+    h3,
+    h4 {
+        overflow-wrap: break-word;
+    }
+
+    /* Section labels */
+    .section-label {
+        flex-wrap: wrap;
+        row-gap: 7px;
+    }
+
+    .label-rule {
+        flex-shrink: 0;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+        .site-shell {
+            width: calc(100% - 42px);
+        }
+
+        .hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-copy,
+        .hero-visual {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .hero-visual {
+            overflow: visible;
+        }
+
+        .intro-grid,
+        .toolbox-grid,
+        .experience-body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .milestone-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .experience-heading,
+        .projects-heading {
+            min-width: 0;
+        }
+    }
+
+    /* Extra small phones */
+    @media (max-width: 380px) {
+        .site-shell {
+            width: calc(100% - 28px);
+        }
+
+        .brand {
+            font-size: 9px;
+            gap: 6px;
+        }
+
+        .brand-mark {
+            width: 27px;
+            height: 27px;
+        }
+
+        .nav-cta {
+            margin-right: 4px;
+            padding: 7px;
+            font-size: 9px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+        }
+
+        .button {
+            gap: 9px;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        .quick-facts {
+            gap: 7px;
+        }
+
+        .quick-facts strong {
+            font-size: 18px;
+        }
+
+        .milestone-number {
+            font-size: 21px;
+        }
+
+        .education-card {
+            gap: 10px;
+            padding: 13px;
+        }
+    }
+
+    /* Fix ambient background overflow on mobile */
+    .ambient {
+        max-width: 100vw;
+        pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+        .ambient-one {
+            left: auto;
+            right: -80px;
+            width: 280px;
+            max-width: 75vw;
+        }
+
+        .ambient-two {
+            left: -80px;
+            right: auto;
+            width: 260px;
+            max-width: 70vw;
+        }
+    }
+
+
+    /* Keep decorative elements inside the viewport */
+    .scroll-progress {
+        position: fixed;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+    }
+
+    .ambient-one {
+        right: -30px;
+        left: auto;
+        max-width: 65vw;
+    }
+
+    .contact-orb {
+        max-width: 100vw;
+    }
+
+    .orbit-b {
+        max-width: 100%;
+    }
+
+
+    .site-shell {
+        width: calc(100% - 36px);
+        max-width: 100%;
+    }
+
+    /* Header */
+    .topbar {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .brand {
+        min-width: 0;
+        font-size: 11px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    .nav-cta {
+        flex-shrink: 0;
+    }
+
+    .menu-toggle {
+        flex-shrink: 0;
+    }
+
+    .main-nav {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+        width: 100%;
+        padding-top: 55px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9.5vw, 52px);
+        letter-spacing: -2px;
+        overflow-wrap: normal;
+    }
+
+    .hero-kicker {
+        letter-spacing: 2px;
+    }
+
+    .eyebrow {
+        line-height: 1.8;
+        row-gap: 5px;
+    }
+
+    .hero-intro {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        min-width: 0;
+        min-height: 350px;
+        margin: 0;
+        transform: none;
+        overflow: visible;
+    }
+
+    .profile-card {
+        width: min(275px, 82%);
+    }
+
+    .orbit-a {
+        width: min(350px, 100%);
+    }
+
+    .orbit-b {
+        width: min(300px, 90%);
+        height: 350px;
+    }
+
+    .float-chip {
+        max-width: 145px;
+        padding: 8px 9px;
+        font-size: 8px;
+    }
+
+    .chip-playwright {
+        left: 0;
+    }
+
+    .chip-ai {
+        right: 0;
+    }
+
+    .chip-sql {
+        left: 0;
+    }
+
+    .visual-caption {
+        max-width: 100%;
+        font-size: 7px;
+    }
+
+    /* Intro */
+    .intro-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .quick-facts {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .quick-facts div {
+        min-width: 0;
+    }
+
+    .quick-facts span {
+        overflow-wrap: anywhere;
+    }
+
+    /* Experience */
+    .experience-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .experience-top {
+        min-width: 0;
+    }
+
+    .date-pill {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .impact-list li>div {
+        min-width: 0;
+    }
+
+    .milestone-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .milestone-number {
+        font-size: clamp(21px, 6vw, 25px);
+        letter-spacing: -1px;
+    }
+
+    /* Projects */
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .project-content {
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .tag-row span {
+        overflow-wrap: anywhere;
+    }
+
+    /* Toolbox */
+    .toolbox-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stack-row {
+        grid-template-columns: 25px minmax(0, 1fr) 20px;
+    }
+
+    .stack-row p {
+        overflow-wrap: anywhere;
+    }
+
+    /* Education */
+    .education-card {
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .education-card>div:nth-child(2) {
+        min-width: 0;
+    }
+
+    .education-arrow {
+        flex-shrink: 0;
+    }
+
+    /* Contact */
+    .contact-panel {
+        padding: 28px 18px;
+    }
+
+    .contact-panel h2 {
+        font-size: clamp(32px, 9vw, 39px);
+        letter-spacing: -1.5px;
+    }
+
+    .contact-links {
+        gap: 15px;
+    }
+
+    /* Footer */
+    .footer {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .footer-middle {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .footer-note,
+    .footer-role {
+        overflow-wrap: anywhere;
+    }
+
+    .back-to-top {
+        width: 46px;
+        height: 46px;
+
+        right: 18px;
+        bottom: 18px;
+    }
+
     .site-shell {
         width: calc(100% - 36px)
     }
@@ -1834,663 +2552,14 @@ button {
     .footer-copy {
         font-size: 7px
     }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    html {
-        scroll-behavior: auto
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important
-    }
-
-    .reveal {
-        opacity: 1;
-        filter: none;
-        transform: none
-    }
-}
-
-/* Readability overrides */
-body {
-    font-size: 17px;
-}
-
-.brand {
-    font-size: 16px;
-    align-items: center;
-}
-
-.brand-mark {
-    width: 38px;
-    height: 38px;
-    font-size: 12px;
-    line-height: 1;
-    letter-spacing: 0.5px;
-    padding-top: 1px;
-}
-
-.main-nav a,
-.nav-cta,
-.menu-toggle {
-    font-size: 15px;
-}
-
-.eyebrow,
-.hero-kicker,
-.section-label,
-.hero-meta,
-.project-note,
-.contact-links,
-.footer-copy,
-.footer-note {
-    font-size: 13px;
-}
-
-.button {
-    font-size: 15px;
-}
-
-.hero-intro,
-.intro-copy p,
-.toolbox-intro p,
-.experience-heading>p,
-.projects-heading>p,
-.experience-summary p,
-.impact-list p,
-.past-role p,
-.project-content>p,
-.stack-row p,
-.contact-copy,
-.education-card p {
-    font-size: 16px;
-}
-
-.company-kicker,
-.project-type,
-.milestone-index,
-.past-date,
-.stack-number {
-    font-size: 11px;
-}
-
-.job-role,
-.milestone-card h4,
-.past-role h4,
-.stack-row h3,
-.education-card h3 {
-    font-size: 16px;
-}
-
-/* Footer layout refinement */
-.footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.footer-middle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    text-align: center;
-}
-
-.footer-note {
-    order: initial;
-    width: auto;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--text);
-}
-
-.footer-role {
-    font-size: 9px;
-    letter-spacing: 1.2px;
-    color: var(--soft);
-}
-
-.footer-copy {
-    white-space: nowrap;
-}
-
-@media (max-width: 620px) {
-    .footer {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        row-gap: 18px;
-    }
-
-    .footer-middle {
-        order: 3;
-        width: 100%;
-        align-items: flex-start;
-        text-align: left;
-        gap: 5px;
-    }
-
-    .footer-note {
-        width: auto;
-        font-size: 9px;
-    }
-
-    .footer-role {
-        font-size: 8px;
-    }
-
-    /* ==========================================
-   RESPONSIVE FIX — MOBILE & TABLET
-   Preserve existing desktop design
-========================================== */
-
-    /* Prevent horizontal page overflow */
-    html {
-        width: 100%;
-        overflow-x: clip;
-    }
-
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: clip;
-    }
-
-    .site-shell,
-    main,
-    section,
-    article {
-        min-width: 0;
-    }
-
-    img,
-    video {
-        max-width: 100%;
-    }
-
-    /* Allow flex/grid children to shrink */
-    .intro-grid>*,
-    .experience-body>*,
-    .toolbox-grid>*,
-    .project-card,
-    .stack-row>*,
-    .footer>*,
-    .footer-middle {
-        min-width: 0;
-    }
-
-    /* Long content should wrap naturally */
-    p,
-    h1,
-    h2,
-    h3,
-    h4 {
-        overflow-wrap: break-word;
-    }
-
-    /* Section labels */
-    .section-label {
-        flex-wrap: wrap;
-        row-gap: 7px;
-    }
-
-    .label-rule {
-        flex-shrink: 0;
-    }
-
-    /* Tablet */
-    @media (max-width: 900px) {
-        .site-shell {
-            width: calc(100% - 42px);
-        }
-
-        .hero {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .hero-copy,
-        .hero-visual {
-            min-width: 0;
-            width: 100%;
-        }
-
-        .hero-visual {
-            overflow: visible;
-        }
-
-        .intro-grid,
-        .toolbox-grid,
-        .experience-body {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .milestone-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .project-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .experience-heading,
-        .projects-heading {
-            min-width: 0;
-        }
-    }
-
-    /* Mobile */
-    @media (max-width: 620px) {
-
-        .site-shell {
-            width: calc(100% - 36px);
-            max-width: 100%;
-        }
-
-        /* Header */
-        .topbar {
-            width: 100%;
-            gap: 8px;
-        }
-
-        .brand {
-            min-width: 0;
-            font-size: 11px;
-            letter-spacing: 1px;
-            white-space: nowrap;
-        }
-
-        .nav-cta {
-            flex-shrink: 0;
-        }
-
-        .menu-toggle {
-            flex-shrink: 0;
-        }
-
-        .main-nav {
-            width: 100%;
-            max-width: 100%;
-        }
-
-        /* Hero */
-        .hero {
-            width: 100%;
-            padding-top: 55px;
-        }
-
-        .hero h1 {
-            font-size: clamp(34px, 9.5vw, 52px);
-            letter-spacing: -2px;
-            overflow-wrap: normal;
-        }
-
-        .hero-kicker {
-            letter-spacing: 2px;
-        }
-
-        .eyebrow {
-            line-height: 1.8;
-            row-gap: 5px;
-        }
-
-        .hero-intro {
-            width: 100%;
-            max-width: 100%;
-        }
-
-        .hero-actions {
-            gap: 10px;
-        }
-
-        .hero-visual {
-            width: 100%;
-            min-width: 0;
-            min-height: 350px;
-            margin: 0;
-            transform: none;
-            overflow: visible;
-        }
-
-        .profile-card {
-            width: min(275px, 82%);
-        }
-
-        .orbit-a {
-            width: min(350px, 100%);
-        }
-
-        .orbit-b {
-            width: min(300px, 90%);
-            height: 350px;
-        }
-
-        .float-chip {
-            max-width: 145px;
-            padding: 8px 9px;
-            font-size: 8px;
-        }
-
-        .chip-playwright {
-            left: 0;
-        }
-
-        .chip-ai {
-            right: 0;
-        }
-
-        .chip-sql {
-            left: 0;
-        }
-
-        .visual-caption {
-            max-width: 100%;
-            font-size: 7px;
-        }
-
-        /* Intro */
-        .intro-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 22px;
-        }
-
-        .quick-facts {
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .quick-facts div {
-            min-width: 0;
-        }
-
-        .quick-facts span {
-            overflow-wrap: anywhere;
-        }
-
-        /* Experience */
-        .experience-card {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .experience-top {
-            min-width: 0;
-        }
-
-        .date-pill {
-            max-width: 100%;
-            white-space: normal;
-            overflow-wrap: anywhere;
-        }
-
-        .experience-body {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .impact-list li>div {
-            min-width: 0;
-        }
-
-        .milestone-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .milestone-number {
-            font-size: clamp(21px, 6vw, 25px);
-            letter-spacing: -1px;
-        }
-
-        /* Projects */
-        .project-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .project-card {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .project-content {
-            min-width: 0;
-            padding: 18px;
-        }
-
-        .tag-row span {
-            overflow-wrap: anywhere;
-        }
-
-        /* Toolbox */
-        .toolbox-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .stack-row {
-            grid-template-columns: 25px minmax(0, 1fr) 20px;
-        }
-
-        .stack-row p {
-            overflow-wrap: anywhere;
-        }
-
-        /* Education */
-        .education-card {
-            align-items: flex-start;
-            min-width: 0;
-        }
-
-        .education-card>div:nth-child(2) {
-            min-width: 0;
-        }
-
-        .education-arrow {
-            flex-shrink: 0;
-        }
-
-        /* Contact */
-        .contact-panel {
-            padding: 28px 18px;
-        }
-
-        .contact-panel h2 {
-            font-size: clamp(32px, 9vw, 39px);
-            letter-spacing: -1.5px;
-        }
-
-        .contact-links {
-            gap: 15px;
-        }
-
-        /* Footer */
-        .footer {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .footer-middle {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .footer-note,
-        .footer-role {
-            overflow-wrap: anywhere;
-        }
-    }
-
-    /* Extra small phones */
-    @media (max-width: 380px) {
-        .site-shell {
-            width: calc(100% - 28px);
-        }
-
-        .brand {
-            font-size: 9px;
-            gap: 6px;
-        }
-
-        .brand-mark {
-            width: 27px;
-            height: 27px;
-        }
-
-        .nav-cta {
-            margin-right: 4px;
-            padding: 7px;
-            font-size: 9px;
-        }
-
-        .hero h1 {
-            font-size: 34px;
-        }
-
-        .button {
-            gap: 9px;
-            padding: 10px;
-            font-size: 12px;
-        }
-
-        .quick-facts {
-            gap: 7px;
-        }
-
-        .quick-facts strong {
-            font-size: 18px;
-        }
-
-        .milestone-number {
-            font-size: 21px;
-        }
-
-        .education-card {
-            gap: 10px;
-            padding: 13px;
-        }
-    }
-
-    /* Fix ambient background overflow on mobile */
-    .ambient {
-        max-width: 100vw;
-        pointer-events: none;
-    }
-
-    @media (max-width: 900px) {
-        .ambient-one {
-            left: auto;
-            right: -80px;
-            width: 280px;
-            max-width: 75vw;
-        }
-
-        .ambient-two {
-            left: -80px;
-            right: auto;
-            width: 260px;
-            max-width: 70vw;
-        }
-    }
-
-    @media (max-width: 620px) {
-        .ambient-one {
-            right: -50px;
-            width: 220px;
-        }
-
-        .ambient-two {
-            left: -50px;
-            width: 200px;
-        }
-    }
-
-    /* Keep decorative elements inside the viewport */
-    .scroll-progress {
-        position: fixed;
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100vw;
-        box-sizing: border-box;
-    }
 
     .ambient-one {
-        right: -30px;
-        left: auto;
-        max-width: 65vw;
+        right: -50px;
+        width: 220px;
     }
 
-    .contact-orb {
-        max-width: 100vw;
-    }
-
-    .orbit-b {
-        max-width: 100%;
-    }
-
-    /* =========================
-   CERTIFICATIONS
-========================= */
-
-    .cert-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-        margin-top: 2rem;
-    }
-
-    .cert-card {
-        background: rgba(255, 255, 255, .03);
-        border: 1px solid rgba(255, 255, 255, .08);
-        backdrop-filter: blur(16px);
-        border-radius: 22px;
-        padding: 1.5rem;
-        transition: all .25s ease;
-    }
-
-    .cert-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(121, 180, 255, .4);
-    }
-
-    .cert-badge {
-        display: inline-block;
-        padding: .35rem .75rem;
-        border-radius: 999px;
-        font-size: .75rem;
-        letter-spacing: .08em;
-        font-weight: 700;
-        background: rgba(87, 166, 255, .12);
-        color: #86b8ff;
-        margin-bottom: 1rem;
-    }
-
-    .cert-card h3 {
-        margin-bottom: .5rem;
-    }
-
-    .cert-meta {
-        margin-top: 1rem;
-        font-size: .85rem;
-        opacity: .75;
-        font-family: "DM Mono", monospace;
-    }
-
-    .cert-expired {
-        border-color: rgba(255, 130, 130, 0.25);
-    }
-
-    .cert-expired .cert-badge {
-        background: rgba(255, 80, 80, .12);
-        color: #ff9e9e;
-    }
-
-    .cert-footer {
-        margin-top: 2rem;
-        display: flex;
-        justify-content: center;
+    .ambient-two {
+        left: -50px;
+        width: 200px;
     }
 }

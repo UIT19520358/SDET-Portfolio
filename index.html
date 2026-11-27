@@ -29,8 +29,11 @@
       <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">SEI</span><span>PHAM HIEU
           VY</span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a
-          href="#toolbox">Toolbox</a>
+        <a href="#about">About</a>
+        <a href="#work">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#projects">Projects</a>
+        <a href="#toolbox">Toolbox</a>
       </nav>
       <a class="nav-cta" href="mailto:19520358@gm.uit.edu.vn">Let's talk <span>↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"
@@ -199,7 +202,10 @@
         </div>
 
         <div class="projects-heading reveal">
-          <h2>Learning that supports <span class="gradient-text">real delivery.</span></h2>
+          <h2>
+            Building expertise beyond
+            <span class="gradient-text">daily delivery.</span>
+          </h2>
           <p>
             I continuously invest in practical skills across AI, quality engineering,
             software development, data, and enterprise systems to stay effective in
@@ -210,7 +216,7 @@
         <div class="cert-grid">
 
           <article class="cert-card cert-featured">
-            <div class="cert-badge">AI</div>
+            <div class="cert-badge">AI ENGINEERING</div>
             <h3>GH-300</h3>
             <p>GitHub Copilot & AI Engineering</p>
             <div class="cert-meta">
@@ -219,38 +225,11 @@
           </article>
 
           <article class="cert-card cert-featured">
-            <div class="cert-badge">BANKING</div>
+            <div class="cert-badge">FINANCIAL DOMAIN</div>
             <h3>CCAR-F</h3>
-            <p>Financial Services Domain</p>
+            <p>Financial Services & Banking Systems</p>
             <div class="cert-meta">
-              Banking & Enterprise Systems
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-badge">PERFORMANCE</div>
-            <h3>Apache JMeter</h3>
-            <p>Performance & Load Testing</p>
-            <div class="cert-meta">
-              Test Strategy • Load Analysis • Bottleneck Detection
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-badge">AUTOMATION</div>
-            <h3>TestNG</h3>
-            <p>Advanced Test Automation Framework</p>
-            <div class="cert-meta">
-              Suite Design • Parallel Execution • Reporting
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-badge">CLOUD TESTING</div>
-            <h3>LambdaTest</h3>
-            <p>Cross-Browser & Cloud Testing</p>
-            <div class="cert-meta">
-              Browser Compatibility • Scalable Execution
+              Domain Knowledge • Enterprise Workflows
             </div>
           </article>
 
@@ -260,6 +239,55 @@
             <p>Expert • Professional • Practitioner</p>
             <div class="cert-meta">
               Earned 2024 • Archived Credentials
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">PERFORMANCE</div>
+            <h3>Apache JMeter</h3>
+            <p>Performance & Load Testing</p>
+            <div class="cert-meta">
+              Load Analysis • Bottleneck Detection
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">TEST FRAMEWORK</div>
+            <h3>TestNG</h3>
+            <p>Automation Framework Design</p>
+            <div class="cert-meta">
+              Suite Management • Parallel Execution
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">CLOUD TESTING</div>
+            <h3>LambdaTest</h3>
+            <p>Cross-Browser Testing Platform</p>
+            <div class="cert-meta">
+              Cloud Execution • Browser Compatibility
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">DATA</div>
+            <h3>Dataiku Core Designer</h3>
+            <p>Dataiku · 2024</p>
+            <div class="cert-meta">
+              Credential ID: 3zb5bqn8isz9
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-badge">DEVELOPMENT</div>
+            <h3>MongoDB Professional Learning</h3>
+            <p>
+              Associate Developer Exam Node.js<br>
+              Node.js Developer Path<br>
+              C# Developer Path
+            </p>
+            <div class="cert-meta">
+              MongoDB Learning Track
             </div>
           </article>
 
@@ -441,6 +469,10 @@
     </footer>
   </div>
 
+  <a href="#home" id="backToTop" class="back-to-top">
+    ⌃
+  </a>
+
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
@@ -477,6 +509,25 @@
     }));
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
   </script>
 </body>
 
