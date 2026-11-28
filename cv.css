@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #090d17;
   --card: #101827;
   --text: #edf4ff;
@@ -27,6 +27,14 @@ body {
 
 .cv-page-shell {
   margin-top: 0;
+  padding-top: 24px;
+}
+
+.cv-page-shell > .topbar {
+  height: 82px;
+  padding-bottom: 0;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
 .cv-topbar-actions {
@@ -56,7 +64,7 @@ body {
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
 }
 
-.container>header {
+.container > header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -129,26 +137,54 @@ h1 {
 }
 
 section {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 h2 {
-  font-size: 17px;
+  font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--accent);
-  margin-bottom: 12px;
-  padding-bottom: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
   border-bottom: 1px solid var(--line);
 }
 
 p {
   color: var(--text);
+  font-size: 15px;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.highlight-item {
+  background: var(--accent-soft);
+  border: 1px solid rgba(101, 230, 223, 0.22);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.highlight-item strong {
+  display: block;
   font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.highlight-item span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
 }
 
 .job {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .job-header {
@@ -160,7 +196,7 @@ p {
 
 .job-title {
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .job-meta {
@@ -169,54 +205,191 @@ p {
 }
 
 ul {
-  margin-top: 8px;
+  margin-top: 7px;
   padding-left: 20px;
 }
 
 li {
-  margin-bottom: 6px;
-  font-size: 15px;
+  margin-bottom: 5px;
+  font-size: 14.5px;
 }
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
 }
 
 .skill-box {
   background: var(--accent-soft);
   border-radius: 10px;
-  padding: 14px;
-  font-size: 15px;
+  padding: 13px;
+  font-size: 14px;
   border: 1px solid rgba(101, 230, 223, 0.2);
 }
 
 .skill-box strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   color: var(--accent);
 }
 
+.edu-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
 @media print {
+  @page {
+    size: A4;
+    margin: 10mm 11mm;
+  }
+
   body {
-    background: #fff;
+    background: #ffffff;
+    color: #111827;
     padding: 0;
+    font-size: 11.5px;
+    line-height: 1.38;
   }
 
   .topbar,
-  .ambient {
-    display: none;
+  .ambient,
+  .btn,
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .cv-page-shell {
+    padding-top: 0;
   }
 
   .container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111827;
     border: none;
+    border-radius: 0;
     box-shadow: none;
-    padding: 12px;
   }
 
-  .btn {
-    display: none;
+  .container > header {
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  h1 {
+    font-size: 20px;
+    color: #0f172a;
+  }
+
+  .role {
+    font-size: 14px;
+    color: #0f766e;
+  }
+
+  .contact {
+    font-size: 12px;
+  }
+
+  section {
+    margin-top: 14px;
+  }
+
+  h2 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    color: #0f766e;
+  }
+
+  .highlights-grid {
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .highlight-item {
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+  }
+
+  .highlight-item strong {
+    font-size: 13.5px;
+    color: #0f766e;
+  }
+
+  .highlight-item span {
+    font-size: 11.5px;
+    color: #475569;
+  }
+
+  .job {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .job-title {
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+
+  .job-meta,
+  .location,
+  .edu-meta {
+    font-size: 11.5px;
+    color: #475569;
+  }
+
+  ul {
+    margin-top: 4px;
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 3px;
+    font-size: 12px;
+    color: #1e293b;
+  }
+
+  .skills-grid {
+    gap: 8px;
+  }
+
+  .skill-box {
+    padding: 9px 10px;
+    font-size: 11.5px;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+  }
+
+  .skill-box strong {
+    color: #0f766e;
+  }
+
+  p {
+    font-size: 12px;
+    color: #1e293b;
+  }
+
+  .contact a {
+    color: #0f766e;
+  }
+}
+@media (max-width: 720px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -232,110 +405,81 @@ li {
   .container {
     padding: 22px;
   }
+}
 
-
-  /* ==========================================
-   CV HEADER — ALIGNMENT & RESPONSIVE
-========================================== */
-
-  /* Desktop */
+@media (max-width: 620px) {
   .cv-page-shell {
-    margin-top: 0;
-    padding-top: 24px;
+    padding-top: 12px;
   }
 
-  .cv-page-shell>.topbar {
-    height: 82px;
-    padding-bottom: 0;
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-
-  .cv-topbar-actions {
+  .cv-page-shell > .topbar {
+    height: 68px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .cv-back {
-    cursor: pointer;
+  .cv-page-shell > .topbar > .cv-topbar-actions {
+    display: flex;
+    order: 1;
+    flex: 0 0 auto;
+    margin: 0;
+    gap: 0;
   }
 
-  /* Mobile */
-  @media (max-width: 620px) {
-    .cv-page-shell {
-      padding-top: 12px;
-    }
-
-    .cv-page-shell>.topbar {
-      height: 68px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cv-page-shell>.topbar>.cv-topbar-actions {
-      display: flex;
-      order: 1;
-      flex: 0 0 auto;
-      margin: 0;
-      gap: 0;
-    }
-
-    .cv-page-shell>.topbar>.cv-topbar-actions>a {
-      display: none;
-    }
-
-    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 10px;
-      margin: 0;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back span {
-      margin-left: 5px;
-    }
-
-    .cv-page-shell>.topbar>.brand {
-      order: 2;
-      flex: 0 0 auto;
-      margin: 0 auto;
-      white-space: nowrap;
-    }
-
-    .cv-page-shell>.topbar>.menu-toggle {
-      order: 3;
-      flex: 0 0 auto;
-      margin: 0;
-      display: flex;
-    }
-
-    .cv-page-shell>.topbar>.main-nav {
-      top: 68px;
-      left: 0;
-      right: 0;
-      width: 100%;
-    }
+  .cv-page-shell > .topbar > .cv-topbar-actions > a {
+    display: none;
   }
 
-  /* Extra small phones */
-  @media (max-width: 380px) {
-    .cv-page-shell>.topbar {
-      gap: 5px;
-    }
+  .cv-page-shell > .topbar > .cv-topbar-actions > .cv-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
 
-    .cv-page-shell>.topbar>.cv-topbar-actions>.cv-back {
-      padding: 7px 8px;
-      font-size: 10px;
-    }
+  .cv-page-shell > .topbar > .cv-topbar-actions > .cv-back span {
+    margin-left: 5px;
+  }
 
-    .cv-page-shell>.topbar>.brand {
-      font-size: 9px;
-      gap: 5px;
-    }
+  .cv-page-shell > .topbar > .brand {
+    order: 2;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+
+  .cv-page-shell > .topbar > .menu-toggle {
+    order: 3;
+    flex: 0 0 auto;
+    margin: 0;
+    display: flex;
+  }
+
+  .cv-page-shell > .topbar > .main-nav {
+    top: 68px;
+    left: 0;
+    right: 0;
+    width: 100%;
   }
 }
+
+@media (max-width: 380px) {
+  .cv-page-shell > .topbar {
+    gap: 5px;
+  }
+
+  .cv-page-shell > .topbar > .cv-topbar-actions > .cv-back {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+
+  .cv-page-shell > .topbar > .brand {
+    font-size: 9px;
+    gap: 5px;
+  }
+}
+

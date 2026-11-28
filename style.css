@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --bg: #090d17;
     --panel: #101827;
     --panel-2: #121e30;
@@ -2562,4 +2562,19 @@ body {
         left: -50px;
         width: 200px;
     }
+}
+/* Patch: Senior QA & SDET polish */
+.profile-role {
+    color: var(--cyan);
+    font: 500 10px var(--mono);
+    letter-spacing: 0.2px;
+}
+
+.date-pill {
+    background: rgba(101, 230, 223, 0.05);
+}
+
+.stack-symbol {
+    font-size: 11px !important;
+    letter-spacing: 0.5px;
 }
